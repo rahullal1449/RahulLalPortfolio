@@ -1,77 +1,94 @@
 import React, { useState, useEffect } from 'react';
-import { Navbar } from '@/components/navigation/Navbar';
-import { HeroSection } from '@/sections/hero/HeroSection';
-import { AboutSection } from '@/sections/about/AboutSection';
-import { SkillsSection } from '@/sections/skills/SkillsSection';
-import { ProjectsSection } from '@/sections/projects/ProjectsSection';
-import { ExperienceSection } from '@/sections/experience/ExperienceSection';
-import { EducationSection } from '@/sections/education/EducationSection';
-import { TheWorldSection } from '@/sections/world/TheWorldSection';
-import { ContactSection } from '@/sections/contact/ContactSection';
-import { Footer } from '@/components/layout/Footer';
-import { CommandPalette } from '@/components/navigation/CommandPalette';
-import { ResumeModal } from '@/components/modals/ResumeModal';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ZoomIntro } from '@/components/intro/ZoomIntro';
+import { DesktopOS } from '@/components/desktop/DesktopOS';
+import { SimpleView } from '@/components/simple/SimpleView';
+import { useReducedMotion } from '@/utils/motion';
+
+type ViewMode = 'intro' | 'desktop' | 'simple';
 
 export const App: React.FC = () => {
-  const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
-  const [resumeModalOpen, setResumeModalOpen] = useState<boolean>(false);
+  const [mode, setMode] = useState<ViewMode>('intro');
+  const [lastAnimatedMode, setLastAnimatedMode] = useState<'intro' | 'desktop'>('intro');
+  const reducedMotion = useReducedMotion();
 
-  // Global keyboard shortcut for Command Palette (Cmd + K or Ctrl + K)
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        setCommandPaletteOpen((prev) => !prev);
-      }
-    };
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [mode]);
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  const handleEnterDesktop = () => {
+    setLastAnimatedMode('desktop');
+    setMode('desktop');
+  };
+
+  const handleExitToIntro = () => {
+    setLastAnimatedMode('intro');
+    setMode('intro');
+  };
+
+  const handleSwitchSimple = (from: 'intro' | 'desktop') => {
+    setLastAnimatedMode(from);
+    setMode('simple');
+  };
+
+  const handleReturnAnimated = () => {
+    setMode(lastAnimatedMode);
+  };
 
   return (
-    <div className="relative min-h-screen bg-background text-cyber-text flex flex-col font-sans selection:bg-neon-violet/30 selection:text-neon-cyan">
-      {/* Accessible skip link */}
+    <div className="min-h-screen bg-panel text-ink font-sans">
       <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-neon-blue focus:text-white focus:rounded-lg focus:shadow-xl font-medium text-xs"
+        href="#app-root-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-blue focus:text-white focus:font-semibold focus:text-xs"
       >
         Skip to main content
       </a>
 
-      {/* Floating HUD Navigation Bar */}
-      <Navbar
-        onOpenCommandPalette={() => setCommandPaletteOpen(true)}
-        onOpenResumeModal={() => setResumeModalOpen(true)}
-      />
+      <div id="app-root-content">
+        <AnimatePresence mode="wait">
+          {mode === 'intro' && (
+            <motion.div
+              key="intro"
+              initial={reducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={reducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <ZoomIntro
+                onEnterDesktop={handleEnterDesktop}
+                onSwitchSimpleView={() => handleSwitchSimple('intro')}
+              />
+            </motion.div>
+          )}
 
-      {/* Main Content Area */}
-      <main id="main-content" className="flex-grow">
-        <HeroSection onOpenResumeModal={() => setResumeModalOpen(true)} />
-        <AboutSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <ExperienceSection />
-        <EducationSection />
-        <TheWorldSection />
-        <ContactSection />
-      </main>
+          {mode === 'desktop' && (
+            <motion.div
+              key="desktop"
+              initial={reducedMotion ? false : { opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={reducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.28 }}
+            >
+              <DesktopOS
+                onExitToIntro={handleExitToIntro}
+                onSwitchSimpleView={() => handleSwitchSimple('desktop')}
+              />
+            </motion.div>
+          )}
 
-      {/* Footer */}
-      <Footer />
-
-      {/* Global Command Palette Dialog */}
-      <CommandPalette
-        isOpen={commandPaletteOpen}
-        onClose={() => setCommandPaletteOpen(false)}
-        onOpenResumeModal={() => setResumeModalOpen(true)}
-      />
-
-      {/* Global Resume Modal Dialog */}
-      <ResumeModal
-        isOpen={resumeModalOpen}
-        onClose={() => setResumeModalOpen(false)}
-      />
+          {mode === 'simple' && (
+            <motion.div
+              key="simple"
+              initial={reducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={reducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.22 }}
+            >
+              <SimpleView onSwitchAnimatedView={handleReturnAnimated} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 };

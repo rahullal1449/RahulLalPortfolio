@@ -3,142 +3,98 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #05070c;
-  --bg-secondary: #0b0f19;
-  --bg-card: rgba(11, 15, 25, 0.75);
-  
-  --accent-blue: #0070f3;
-  --accent-blue-light: #38bdf8;
-  --accent-violet: #8b5cf6;
-  --accent-violet-light: #c084fc;
-  --accent-cyan: #00f5ff;
-  
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
-  
-  --border-subtle: rgba(148, 163, 184, 0.12);
-  --border-hover: rgba(96, 165, 250, 0.35);
-  --border-glow: rgba(139, 92, 246, 0.45);
-  
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-display: 'Space Grotesk', 'Rajdhani', sans-serif;
+  --color-ink: #14123a;
+  --color-panel: #fbfaff;
+  --color-blue: #4f6bff;
+  --color-coral: #ff6b6b;
+  --color-sun: #ffc145;
+  --color-mint: #2fd6a3;
+  --color-violet: #9b5cff;
+
+  --font-heading: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
-    background-color: var(--bg-primary);
-    color: var(--text-main);
-    font-family: var(--font-sans);
+    color-scheme: light;
+    background-color: var(--color-panel);
+    color: var(--color-ink);
+    font-family: var(--font-body);
   }
 
-  /* Accessible focus indicators */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
   :focus-visible {
-    outline: 2px solid var(--accent-cyan);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 2.5px solid var(--color-blue);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 
-  /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 7px;
     height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #070a12;
+    background: rgba(20, 18, 58, 0.04);
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
-    border-radius: 4px;
+    background: rgba(20, 18, 58, 0.2);
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
-  }
-
-  /* Selection style */
-  ::selection {
-    background: rgba(139, 92, 246, 0.35);
-    color: #00f5ff;
+    background: rgba(79, 107, 255, 0.45);
   }
 }
 
-/* Background Cyber Grid Pattern */
-.cyber-grid-bg {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Animated Hero Gradient Text */
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
-.cyber-dots-bg {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
-  background-size: 24px 24px;
+.animate-gradient-text {
+  background: linear-gradient(120deg, #14123a 0%, #4f6bff 28%, #9b5cff 55%, #ff6b6b 80%, #14123a 100%);
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 7s ease infinite;
 }
 
-/* Japanese Cyberpunk HUD styling */
-.hud-corner {
-  position: relative;
-}
-.hud-corner::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-top: 1.5px solid var(--accent-cyan);
-  border-left: 1.5px solid var(--accent-cyan);
-}
-.hud-corner::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 8px;
-  height: 8px;
-  border-bottom: 1.5px solid var(--accent-violet);
-  border-right: 1.5px solid var(--accent-violet);
+/* Desktop OS & Intro Mesh Wallpaper */
+.os-wallpaper {
+  background-color: #fbfaff;
+  background-image:
+    radial-gradient(at 12% 18%, rgba(79, 107, 255, 0.28) 0px, transparent 48%),
+    radial-gradient(at 88% 14%, rgba(155, 92, 255, 0.28) 0px, transparent 46%),
+    radial-gradient(at 82% 84%, rgba(47, 214, 163, 0.26) 0px, transparent 50%),
+    radial-gradient(at 16% 86%, rgba(255, 193, 69, 0.28) 0px, transparent 48%),
+    radial-gradient(at 52% 52%, rgba(255, 107, 107, 0.14) 0px, transparent 52%);
 }
 
-/* Glassmorphism utility */
-.glass-panel {
-  background: rgba(11, 15, 25, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(148, 163, 184, 0.12);
+.dot-pattern {
+  background-image: radial-gradient(rgba(20, 18, 58, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
-.glass-panel-glow {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(96, 165, 250, 0.25);
-  box-shadow: 0 0 25px -5px rgba(0, 112, 243, 0.25);
+.os-glass {
+  background: rgba(251, 250, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
-/* Restrained scanline overlay */
-.scanlines-overlay {
-  background: linear-gradient(
-    rgba(18, 16, 16, 0) 50%, 
-    rgba(0, 0, 0, 0.25) 50%
-  );
-  background-size: 100% 4px;
-  pointer-events: none;
-}
-
-/* Dialog backdrop modern styling compliant with modern web guidance */
-dialog::backdrop {
-  background-color: rgba(5, 7, 12, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-/* Reduced motion preference */
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

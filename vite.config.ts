@@ -11,13 +11,12 @@ export default defineConfig({
     },
   },
   build: {
-    chunkSizeWarningLimit: 1400,
+    chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
-        manualChunks: (id) => {
-          if (id.includes('node_modules/three') || id.includes('node_modules/@react-three')) {
-            return 'three-bundle';
-          }
+        manualChunks: {
+          vendor: ['react', 'react-dom'],
+          motion: ['framer-motion'],
         },
       },
     },

@@ -1,35 +1,63 @@
+export type AppId =
+  | 'about'
+  | 'projects'
+  | 'skills'
+  | 'experience'
+  | 'certificates'
+  | 'contact'
+  | 'resume'
+  | 'terminal';
+
+export type AccentColor = 'blue' | 'coral' | 'sun' | 'mint' | 'violet' | 'ink';
+
 export interface SocialLinks {
-  github?: string;
-  linkedin?: string;
-  email?: string;
-  twitter?: string;
+  email: string;
+  github: string;
+  linkedin: string;
 }
 
-export interface ProfileConfig {
+export interface ProfileData {
   name: string;
   kanjiName?: string;
-  title: string;
-  subTitle: string;
+  initials: string;
+  photoUrl: string;
+  role: string;
+  branch: string;
+  college: string;
+  location: string;
+  period: string;
+  graduationYear: string;
+  level: string;
+  cgpa: string;
+  careerObjective: string;
   headline: string;
   tagline: string;
   bio: string;
-  education: {
-    institution: string;
-    degree: string;
-    period: string;
-    level: string;
-    cgpa: string;
-    location: string;
-  };
-  careerObjective: string;
+  philosophy: string;
+  learningFocus: string;
   interests: string[];
-  socials: SocialLinks;
-  resume: {
-    fileName: string;
-    filePath: string;
-    isAvailable: boolean;
-    lastUpdated?: string;
-  };
+}
+
+export interface ResumeConfig {
+  fileName: string;
+  filePath: string;
+  isAvailable: boolean;
+  lastUpdated: string;
+}
+
+export interface SkillItem {
+  name: string;
+  detail: string;
+  /** Tags used to match projects when clicking a skill chip */
+  matchTokens: string[];
+}
+
+export interface SkillGroup {
+  id: string;
+  title: string;
+  accent: AccentColor;
+  description: string;
+  skills: SkillItem[];
 }
 
 export type ProjectCategory = 'Full Stack' | 'AI & Computer Vision' | 'Competitive Tech';
@@ -37,48 +65,40 @@ export type ProjectCategory = 'Full Stack' | 'AI & Computer Vision' | 'Competiti
 export interface ProjectItem {
   id: string;
   title: string;
-  kanjiSub?: string;
   tagline: string;
-  problem: string;
-  description: string;
-  verifiedFeatures: string[];
-  plannedFeatures: string[];
-  techStack: string[];
   category: ProjectCategory;
-  architectureDiagram?: {
-    nodes: { label: string; type: 'client' | 'server' | 'database' | 'ai' }[];
-    flow: string;
-  };
-  githubUrl?: string; // Configured, empty if not yet provided
-  liveUrl?: string; // Configured, empty if not yet deployed
-  status: 'Integrated & Verified' | 'Prototype & Active' | 'Planned Phase';
-  demoType: 'interactive-network' | 'vision-pipeline' | 'code-arena-sim' | 'none';
+  status: string;
+  problem: string;
+  solution: string;
+  verifiedFeatures: string[];
+  result: string;
+  techStack: string[];
+  skillKeywords: string[];
+  plannedFeatures: string[];
   technicalChallenges: string[];
   lessonsLearned: string[];
+  architectureFlow?: string;
+  demoType: 'interactive-network' | 'vision-pipeline' | 'code-arena-sim' | 'none';
+  githubUrl: string;
+  demoUrl: string;
 }
 
-export interface SkillItem {
-  name: string;
-  category: string;
-  notes?: string;
-}
-
-export interface SkillGroup {
+export interface ExperienceItem {
   id: string;
   title: string;
-  kanji: string;
-  description: string;
-  skills: SkillItem[];
-}
-
-export interface TimelineItem {
-  id: string;
-  title: string;
+  organization: string;
   period: string;
-  category: 'Education' | 'Core Project' | 'Technical Milestone';
+  type: 'Education' | 'Core Project' | 'Technical Milestone' | 'Internship' | 'Hackathon';
   summary: string;
-  verified: boolean;
   tags: string[];
+}
+
+export interface CertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  verifyUrl: string;
 }
 
 export interface ContactFormData {
@@ -87,4 +107,14 @@ export interface ContactFormData {
   subject: string;
   message: string;
   honeypot?: string;
+}
+
+export interface PortfolioData {
+  profile: ProfileData;
+  socials: SocialLinks;
+  resume: ResumeConfig;
+  skills: SkillGroup[];
+  projects: ProjectItem[];
+  experience: ExperienceItem[];
+  certificates: CertificateItem[];
 }
