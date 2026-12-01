@@ -42,7 +42,7 @@ export const portfolioData: PortfolioData = {
   // Leave empty until verified URLs/addresses are ready; UI hides empty items automatically.
   socials: {
     email: '',
-    github: '',
+    github: 'https://github.com/rahullal1449',
     linkedin: '',
   },
 
