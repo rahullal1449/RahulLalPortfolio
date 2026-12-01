@@ -13,6 +13,7 @@ import { CertificatesApp } from '@/components/apps/CertificatesApp';
 import { ContactApp } from '@/components/apps/ContactApp';
 import { ResumeApp } from '@/components/apps/ResumeApp';
 import { TerminalApp } from '@/components/apps/TerminalApp';
+import { ProfileAvatar } from '@/components/ui/ProfileAvatar';
 import { useReducedMotion } from '@/utils/motion';
 
 interface DesktopOSProps {
@@ -149,9 +150,7 @@ export const DesktopOS: React.FC<DesktopOSProps> = ({
       {/* Top OS Menu Bar */}
       <header className="relative z-50 h-12 px-3 sm:px-5 os-glass border-b border-ink/10 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue to-violet text-white font-heading font-extrabold text-xs flex items-center justify-center shadow-sm shrink-0">
-            {profile.initials}
-          </div>
+          <ProfileAvatar size="xs" />
           <span className="font-heading font-bold text-sm text-ink truncate">
             {profile.name}
           </span>
@@ -198,14 +197,19 @@ export const DesktopOS: React.FC<DesktopOSProps> = ({
           transition={{ duration: 0.4 }}
           className="md:absolute md:right-8 md:top-8 max-w-sm mb-6 md:mb-0 p-5 rounded-3xl os-glass border border-white/80 shadow-soft"
         >
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-violet">
-            <Sparkles className="w-3.5 h-3.5" />
-            {profile.name} Workspace
+          <div className="flex items-center gap-3.5">
+            <ProfileAvatar size="md" fallbackToInitials={false} />
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-violet">
+                <Sparkles className="w-3.5 h-3.5" />
+                {profile.name} Workspace
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-ink mt-0.5">
+                Welcome inside
+              </h2>
+            </div>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-ink mt-1">
-            Welcome inside
-          </h2>
-          <p className="text-xs text-ink/75 mt-1.5 leading-relaxed">
+          <p className="text-xs text-ink/75 mt-2 leading-relaxed">
             Click any app icon or dock item below to inspect projects, filter skills, open the terminal, or view my resume.
           </p>
         </motion.div>

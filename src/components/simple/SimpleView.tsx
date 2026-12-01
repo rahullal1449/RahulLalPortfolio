@@ -8,6 +8,7 @@ import { ExperienceApp } from '@/components/apps/ExperienceApp';
 import { CertificatesApp } from '@/components/apps/CertificatesApp';
 import { ResumeApp } from '@/components/apps/ResumeApp';
 import { ContactApp } from '@/components/apps/ContactApp';
+import { ProfileAvatar } from '@/components/ui/ProfileAvatar';
 
 interface SimpleViewProps {
   onSwitchAnimatedView: () => void;
@@ -39,9 +40,7 @@ export const SimpleView: React.FC<SimpleViewProps> = ({ onSwitchAnimatedView }) 
       <header className="sticky top-0 z-40 os-glass border-b border-ink/10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           <a href="#simple-top" className="flex items-center gap-2.5 shrink-0">
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue to-violet text-white font-heading font-extrabold text-xs flex items-center justify-center">
-              {profile.initials}
-            </span>
+            <ProfileAvatar size="xs" />
             <span className="font-heading font-bold text-sm text-ink">{profile.name}</span>
           </a>
 
@@ -70,7 +69,8 @@ export const SimpleView: React.FC<SimpleViewProps> = ({ onSwitchAnimatedView }) 
 
       <main id="simple-top" className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
         {/* Clean Intro Header */}
-        <section className="p-6 sm:p-10 rounded-3xl bg-white/90 border border-ink/10 shadow-soft space-y-4 text-center">
+        <section className="p-6 sm:p-10 rounded-3xl bg-white/90 border border-ink/10 shadow-soft space-y-4 text-center flex flex-col items-center">
+          <ProfileAvatar size="hero" fallbackToInitials={false} eager />
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-soft text-blue text-xs font-mono font-semibold">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{profile.branch} • {profile.college}</span>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { GraduationCap, MapPin, Calendar, Target, Code2, Compass, CheckCircle2 } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio.data';
+import { ProfileAvatar } from '@/components/ui/ProfileAvatar';
 
 export const AboutApp: React.FC = () => {
   const { profile } = portfolioData;
@@ -9,21 +10,7 @@ export const AboutApp: React.FC = () => {
     <div className="space-y-6 text-ink">
       {/* Header Identity Card */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 p-5 rounded-2xl bg-gradient-to-br from-blue-soft via-panel to-violet-soft border border-ink/10">
-        {profile.photoUrl ? (
-          <img
-            src={profile.photoUrl}
-            alt={profile.name}
-            loading="lazy"
-            className="w-20 h-20 rounded-2xl object-cover border-2 border-blue/30 shadow-soft shrink-0"
-          />
-        ) : (
-          <div
-            className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue via-violet to-coral flex items-center justify-center text-white font-heading font-extrabold text-2xl shadow-soft shrink-0"
-            aria-label={`${profile.name} initials`}
-          >
-            {profile.initials}
-          </div>
-        )}
+        <ProfileAvatar size="lg" />
 
         <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2">

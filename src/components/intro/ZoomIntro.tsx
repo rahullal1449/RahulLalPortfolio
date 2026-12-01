@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, useMotionValueEvent, MotionValue } fro
 import { ArrowDown, Monitor, LayoutList, Sparkles, ChevronRight } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio.data';
 import { CssLaptop } from './CssLaptop';
+import { ProfileAvatar } from '@/components/ui/ProfileAvatar';
 import { useReducedMotion } from '@/utils/motion';
 
 interface ZoomIntroProps {
@@ -197,9 +198,12 @@ export const ZoomIntro: React.FC<ZoomIntroProps> = ({
     return (
       <section className="min-h-screen os-wallpaper dot-pattern flex flex-col items-center justify-center px-4 py-12 text-center">
         <div className="max-w-3xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-ink/12 text-xs font-mono text-ink shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-blue" />
-            <span>{profile.college} • CGPA {profile.cgpa}</span>
+          <div className="flex flex-col items-center gap-4">
+            <ProfileAvatar size="hero" fallbackToInitials={false} eager />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-ink/12 text-xs font-mono text-ink shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-blue" />
+              <span>{profile.college} • CGPA {profile.cgpa}</span>
+            </div>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-heading font-extrabold tracking-tight animate-gradient-text">
@@ -278,8 +282,10 @@ export const ZoomIntro: React.FC<ZoomIntroProps> = ({
         <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center pt-10">
           <motion.div
             style={{ opacity: heroTextOpacity, y: heroTextY }}
-            className="space-y-4 mb-6 sm:mb-8 will-change-transform"
+            className="space-y-4 mb-6 sm:mb-8 will-change-transform flex flex-col items-center"
           >
+            <ProfileAvatar size="hero" fallbackToInitials={false} eager />
+
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-ink/12 text-xs font-mono text-ink shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-violet" />
               <span>{profile.branch} • {profile.college}</span>
