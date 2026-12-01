@@ -58,10 +58,15 @@ const TunnelFrameCard: React.FC<{
           <span className="font-mono text-[11px] text-ink/45">FRAME // {frame.id.toUpperCase()}</span>
         </div>
 
-        <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-ink">
-          {frame.title}
-        </h3>
-        <p className="mt-1.5 text-sm text-ink/75">{frame.subtitle}</p>
+        <div className="flex items-center gap-3.5">
+          {frame.id === 'about' && <ProfileAvatar size="md" fallbackToInitials={false} />}
+          <div>
+            <h3 className="text-2xl sm:text-3xl font-heading font-extrabold text-ink">
+              {frame.title}
+            </h3>
+            <p className="mt-1 text-sm text-ink/75">{frame.subtitle}</p>
+          </div>
+        </div>
 
         <div className={`mt-4 p-4 rounded-2xl ${frame.bgTintClass} space-y-2`}>
           {frame.highlights.map((item) => (
@@ -279,32 +284,32 @@ export const ZoomIntro: React.FC<ZoomIntroProps> = ({
       {/* Sticky Viewport Stage */}
       <div className="sticky top-0 h-screen w-full overflow-hidden os-wallpaper dot-pattern flex flex-col items-center justify-center px-4">
         {/* Hero Content & Laptop Stage */}
-        <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center pt-10">
+        <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center pt-12 sm:pt-14">
           <motion.div
             style={{ opacity: heroTextOpacity, y: heroTextY }}
-            className="space-y-4 mb-6 sm:mb-8 will-change-transform flex flex-col items-center"
+            className="space-y-2.5 sm:space-y-3.5 mb-4 sm:mb-6 will-change-transform flex flex-col items-center"
           >
             <ProfileAvatar size="hero" fallbackToInitials={false} eager />
 
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-ink/12 text-xs font-mono text-ink shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-violet" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 border border-ink/12 text-[11px] sm:text-xs font-mono text-ink shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-violet shrink-0" />
               <span>{profile.branch} • {profile.college}</span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-heading font-extrabold tracking-tight animate-gradient-text leading-[1.05]">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight animate-gradient-text leading-[1.06]">
               {profile.name}
             </h1>
 
-            <p className="text-sm sm:text-base md:text-lg text-ink/80 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xs sm:text-base text-ink/80 max-w-xl mx-auto leading-relaxed px-2">
               {profile.tagline}
             </p>
 
             {/* Primary Intro Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-0.5">
               <button
                 type="button"
                 onClick={onEnterDesktop}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-blue to-violet text-white font-semibold text-sm shadow-window hover:scale-[1.02] active:scale-[0.98] transition-transform"
+                className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-blue to-violet text-white font-semibold text-xs sm:text-sm shadow-window hover:scale-[1.02] active:scale-[0.98] transition-transform"
               >
                 <Monitor className="w-4 h-4" />
                 Enter my desktop
@@ -312,7 +317,7 @@ export const ZoomIntro: React.FC<ZoomIntroProps> = ({
               <button
                 type="button"
                 onClick={onSwitchSimpleView}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white/90 border border-ink/15 text-ink font-semibold text-sm shadow-soft hover:border-blue hover:scale-[1.02] active:scale-[0.98] transition-all"
+                className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-white/90 border border-ink/15 text-ink font-semibold text-xs sm:text-sm shadow-soft hover:border-blue hover:scale-[1.02] active:scale-[0.98] transition-all"
               >
                 <LayoutList className="w-4 h-4 text-blue" />
                 Simple view
@@ -331,7 +336,7 @@ export const ZoomIntro: React.FC<ZoomIntroProps> = ({
           {/* Subtle scroll prompt */}
           <motion.div
             style={{ opacity: heroTextOpacity }}
-            className="mt-5 flex items-center gap-2 text-xs font-mono text-ink/60"
+            className="mt-3 sm:mt-4 flex items-center gap-2 text-[11px] sm:text-xs font-mono text-ink/60"
           >
             <ArrowDown className="w-3.5 h-3.5 animate-bounce text-blue" />
             <span>Scroll to zoom through into my desktop</span>

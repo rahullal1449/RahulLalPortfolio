@@ -12,7 +12,7 @@ export const portfolioData: PortfolioData = {
     name: 'Rahul Lal',
     kanjiName: 'ラル・ラフル',
     initials: 'RL',
-    photoUrl: '',
+    photoUrl: '/assets/rahul-lal.jpg',
     role: 'Computer Science Engineering Student | Aspiring Software Engineer',
     branch: 'B.E. in Computer Science Engineering',
     college: 'Chitkara University, Himachal Pradesh',
