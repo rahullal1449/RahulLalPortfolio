@@ -101,3 +101,19 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Clean A4 Resume Print Rules */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .os-wallpaper, .dot-pattern {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+}

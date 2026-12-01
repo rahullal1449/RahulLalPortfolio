@@ -3,18 +3,39 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ZoomIntro } from '@/components/intro/ZoomIntro';
 import { DesktopOS } from '@/components/desktop/DesktopOS';
 import { SimpleView } from '@/components/simple/SimpleView';
+import { ResumeTailorStudio } from '@/components/studio/ResumeTailorStudio';
 import { useReducedMotion } from '@/utils/motion';
 
-type ViewMode = 'intro' | 'desktop' | 'simple';
+type ViewMode = 'intro' | 'desktop' | 'simple' | 'studio';
+
+function isTailorQueryActive(): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  return params.get('tailor') === '1' || params.get('tailor') === 'true';
+}
 
 export const App: React.FC = () => {
-  const [mode, setMode] = useState<ViewMode>('intro');
+  const [mode, setMode] = useState<ViewMode>(() =>
+    isTailorQueryActive() ? 'studio' : 'intro'
+  );
   const [lastAnimatedMode, setLastAnimatedMode] = useState<'intro' | 'desktop'>('intro');
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [mode]);
+
+  // Private shortcut Ctrl/Cmd + Shift + T to enter/exit Resume Tailor Studio
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 't') {
+        e.preventDefault();
+        setMode((prev) => (prev === 'studio' ? lastAnimatedMode : 'studio'));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lastAnimatedMode]);
 
   const handleEnterDesktop = () => {
     setLastAnimatedMode('desktop');
@@ -32,6 +53,15 @@ export const App: React.FC = () => {
   };
 
   const handleReturnAnimated = () => {
+    setMode(lastAnimatedMode);
+  };
+
+  const handleExitStudio = () => {
+    if (typeof window !== 'undefined' && isTailorQueryActive()) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('tailor');
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    }
     setMode(lastAnimatedMode);
   };
 
@@ -85,6 +115,18 @@ export const App: React.FC = () => {
               transition={{ duration: 0.22 }}
             >
               <SimpleView onSwitchAnimatedView={handleReturnAnimated} />
+            </motion.div>
+          )}
+
+          {mode === 'studio' && (
+            <motion.div
+              key="studio"
+              initial={reducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={reducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <ResumeTailorStudio onExitStudio={handleExitStudio} />
             </motion.div>
           )}
         </AnimatePresence>
