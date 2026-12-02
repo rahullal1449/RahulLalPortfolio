@@ -28,7 +28,6 @@ export interface TailoredResumeDraft {
 }
 
 const COMMON_INDUSTRY_KEYWORDS = [
-  'TypeScript',
   'Next.js',
   'Tailwind CSS',
   'Redux',
@@ -47,7 +46,6 @@ const COMMON_INDUSTRY_KEYWORDS = [
   'FastAPI',
   'Flask',
   'Spring Boot',
-  'C++',
   'WebSockets',
   'Linux',
   'System Design',
@@ -74,14 +72,14 @@ export function buildDefaultResumeDraft(): TailoredResumeDraft {
       title: p.title,
       tagline: p.tagline,
       techStack: p.techStack,
-      bullets: [p.solution, p.result, ...p.verifiedFeatures.slice(0, 1)],
+      bullets: p.verifiedFeatures.slice(0, 3),
       included: true,
     })),
     contactOverrides: {
       email: socials.email || '',
       github: socials.github || '',
       linkedin: socials.linkedin || '',
-      phone: '',
+      phone: socials.phone || '',
     },
   };
 }
@@ -171,14 +169,14 @@ export function tailorResumeLocally(
       title: project.title,
       tagline: project.tagline,
       techStack: project.techStack,
-      bullets: [project.solution, project.result, ...project.verifiedFeatures.slice(0, 1)],
+      bullets: project.verifiedFeatures.slice(0, 3),
       included: true,
     })),
     contactOverrides: currentOverrides || {
       email: socials.email || '',
       github: socials.github || '',
       linkedin: socials.linkedin || '',
-      phone: '',
+      phone: socials.phone || '',
     },
   };
 }

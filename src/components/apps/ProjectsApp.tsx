@@ -43,7 +43,13 @@ export const ProjectsApp: React.FC<ProjectsAppProps> = ({ selectedSkill, onClear
   const [gesture, setGesture] = useState<string>('Thumbs Up');
   const [arenaOutput, setArenaOutput] = useState<string | null>(null);
 
-  const categories = ['All', 'Full Stack', 'AI & Computer Vision', 'Competitive Tech'];
+  const categories = [
+    'All',
+    'Full Stack',
+    'AI & Computer Vision',
+    'IoT & Embedded AI',
+    'Competitive Tech',
+  ];
 
   const filteredProjects = portfolioData.projects.filter((project) => {
     const matchesCat = categoryFilter === 'All' || project.category === categoryFilter;

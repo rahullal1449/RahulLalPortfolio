@@ -18,7 +18,7 @@ export const CertificatesApp: React.FC = () => {
             <div className="p-2 rounded-xl bg-violet-soft text-violet">
               <Award className="w-5 h-5" />
             </div>
-            <span className="text-[11px] font-mono text-ink/60">{cert.date}</span>
+            {cert.date && <span className="text-[11px] font-mono text-ink/60">{cert.date}</span>}
           </div>
           <h3 className="font-heading font-bold text-sm text-ink">{cert.title}</h3>
           <p className="text-xs text-ink/70">{cert.issuer}</p>

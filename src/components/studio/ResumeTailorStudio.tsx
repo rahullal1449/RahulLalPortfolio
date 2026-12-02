@@ -572,7 +572,8 @@ export const ResumeTailorStudio: React.FC<ResumeTailorStudioProps> = ({ onExitSt
                 <ul className="list-disc list-inside space-y-0.5 text-xs text-[#1f2937]">
                   {certificates.map((c) => (
                     <li key={c.id}>
-                      <strong>{c.title}</strong> — {c.issuer} ({c.date})
+                      <strong>{c.title}</strong> — {c.issuer}
+                      {c.date ? ` (${c.date})` : ''}
                     </li>
                   ))}
                 </ul>

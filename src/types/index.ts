@@ -14,6 +14,7 @@ export interface SocialLinks {
   email: string;
   github: string;
   linkedin: string;
+  phone?: string;
 }
 
 export interface ProfileData {
@@ -60,7 +61,11 @@ export interface SkillGroup {
   skills: SkillItem[];
 }
 
-export type ProjectCategory = 'Full Stack' | 'AI & Computer Vision' | 'Competitive Tech';
+export type ProjectCategory =
+  | 'Full Stack'
+  | 'AI & Computer Vision'
+  | 'IoT & Embedded AI'
+  | 'Competitive Tech';
 
 export interface ProjectItem {
   id: string;
