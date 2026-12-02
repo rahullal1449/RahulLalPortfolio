@@ -14,7 +14,7 @@ Combining Japanese futuristic game aesthetic with modern software architecture, 
 - **Verified Engineering Case Studies**:
   - **ResQFood AI**: Full-stack surplus food redistribution system (React + Node/Express + MongoDB) with interactive dispatch simulation.
   - **SignBridge AI**: Computer vision pipeline (Python + OpenCV + MediaPipe) with 21-hand-landmark extraction and confidence feedback simulator.
-  - **CodeArena**: Competitive coding battle platform with MongoDB Atlas clustering and sample challenge runner.
+  - **CodeBattleArena**: Competitive coding battle platform with MongoDB Atlas clustering and sample challenge runner.
 - **Future Game Engine ("The World")**: Dedicated decoupled preview route reserving architecture for a future playable browser game without bloating initial load.
 - **Synthesized Audio Engine**: Zero-asset procedural Web Audio synthesizer providing cyber clicks, hover blips, and an optional subtle ambient drone (muted by default).
 - **Centralized Configuration**: All personal profile data, resume paths, links, and project entries are centralized in single source-of-truth files.
@@ -187,6 +187,6 @@ SelfPortfolio/
 - [x] **Command Palette**: `Cmd + K` opens keyboard-driven search and navigation.
 - [x] **Sound Engine**: Web Audio synthesis muted by default; activates on explicit toggle.
 - [x] **Resume Modal**: Honest status when PDF is pending, embedded viewer when PDF is provided.
-- [x] **Interactive Project Demos**: ResQFood surplus state flow, SignBridge MediaPipe 21-hand landmark visualizer, CodeArena battle session runner.
+- [x] **Interactive Project Demos**: ResQFood surplus state flow, SignBridge MediaPipe 21-hand landmark visualizer, CodeBattleArena battle session runner.
 - [x] **Non-WebGL Fallback**: Tested with `isWebGLAvailable()`.
 - [x] **Accessibility**: Respects `prefers-reduced-motion`, includes semantic tags, accessible modal backdrops with Esc/light dismiss.

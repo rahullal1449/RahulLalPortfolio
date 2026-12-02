@@ -120,7 +120,7 @@ export const portfolioData: PortfolioData = {
       accent: 'blue',
       description: 'Academic engineering principles underpinning robust software development.',
       skills: [
-        { name: 'Data Structures & Algorithms', detail: 'Complexity & Problem Solving', matchTokens: ['algorithms', 'competitive', 'codearena'] },
+        { name: 'Data Structures & Algorithms', detail: 'Complexity & Problem Solving', matchTokens: ['algorithms', 'competitive', 'codebattlearena'] },
         { name: 'Object-Oriented Programming', detail: 'Encapsulation & Design', matchTokens: ['oop', 'java', 'python'] },
         { name: 'Database Management Systems', detail: 'ACID, Indexing & Transactions', matchTokens: ['mongodb', 'mysql', 'dbms'] },
         { name: 'Operating Systems', detail: 'Concurrency & Memory', matchTokens: ['operating systems'] },
@@ -222,8 +222,8 @@ export const portfolioData: PortfolioData = {
       demoUrl: '',
     },
     {
-      id: 'codearena',
-      title: 'CodeArena',
+      id: 'codebattlearena',
+      title: 'CodeBattleArena',
       tagline: 'Full-stack competitive coding platform centered on challenge rooms.',
       category: 'Competitive Tech',
       status: 'Integrated & Verified',
@@ -241,7 +241,7 @@ export const portfolioData: PortfolioData = {
       result:
         'Built an integrated competitive challenge environment persisting rooms, user stats, and submission records in MongoDB Atlas.',
       techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB Atlas', 'REST APIs', 'CSS Modules'],
-      skillKeywords: ['react.js', 'react', 'node.js', 'node', 'express.js', 'express', 'mongodb atlas', 'mongodb', 'rest apis', 'rest', 'css modules', 'css3', 'javascript', 'algorithms', 'competitive', 'codearena', 'dbms'],
+      skillKeywords: ['react.js', 'react', 'node.js', 'node', 'express.js', 'express', 'mongodb atlas', 'mongodb', 'rest apis', 'rest', 'css modules', 'css3', 'javascript', 'algorithms', 'competitive', 'codebattlearena', 'dbms'],
       plannedFeatures: [
         'Sandboxed Docker code execution runner with strict CPU/memory limits.',
         'Real-time WebSocket multiplayer sync for live opponent status.',
@@ -276,8 +276,8 @@ export const portfolioData: PortfolioData = {
       tags: ['CGPA: 8.78', 'B.E. CSE', 'Core CS'],
     },
     {
-      id: 'exp-codearena',
-      title: 'Designed & Built CodeArena Platform',
+      id: 'exp-codebattlearena',
+      title: 'Designed & Built CodeBattleArena Platform',
       organization: 'Independent Engineering Project',
       period: '2025 – Present',
       type: 'Core Project',
